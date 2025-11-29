@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Trade Events API
+  description: 거래 생성 및 완료 API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /trades:
+    post:
+      summary: 거래 생성
+      description: 새로운 거래를 생성하고 TRADE_CREATED 이벤트를 발행한다
+      operationId: createTrade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTradeRequest'
+      responses:
+        '201':
+          description: 거래 생성 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeResponse'
+        '400':
+          description: 유효하지 않은 요청 (금액이 0 이하)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /trades/{id}/complete:
+    post:
+      summary: 거래 완료
+      description: 기존 거래를 완료 처리하고 TRADE_COMPLETED 이벤트를 발행한다
+      operationId: completeTrade
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 거래 ID (UUID)
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: 거래 완료 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeResponse'
+        '404':
+          description: 거래를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 상태 전이 불가 (이미 완료된 거래)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    CreateTradeRequest:
+      type: object
+      required:
+        - amount
+      properties:
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+          description: 거래 금액 (원, 양수)
+          example: 10000
+
+    TradeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 거래 ID
+        amount:
+          type: integer
+          format: int64
+          description: 거래 금액 (원)
+        status:
+          type: string
+          enum: [PENDING, COMPLETED]
+          description: 거래 상태
+        createdAt:
+          type: string
+          format: date-time
+          description: 생성 시간
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: 완료 시간
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: 오류 코드
+        message:
+          type: string
+          description: 오류 메시지
