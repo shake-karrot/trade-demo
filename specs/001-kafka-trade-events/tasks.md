@@ -23,11 +23,11 @@
 
 **Purpose**: 프로젝트 구조 생성 및 의존성 설정
 
-- [ ] T001 Gradle 프로젝트 초기화 (Kotlin DSL) - build.gradle.kts 생성
-- [ ] T002 Spring Boot 3.x, Spring Kafka 의존성 추가 in build.gradle.kts
-- [ ] T003 [P] 패키지 구조 생성 - src/main/kotlin/com/example/trade/{domain,usecase,port,adapter,api}
-- [ ] T004 [P] application.yml 설정 파일 생성 - src/main/resources/application.yml
-- [ ] T005 Spring Boot Application 메인 클래스 생성 - src/main/kotlin/com/example/trade/TradeApplication.kt
+- [x] T001 Gradle 프로젝트 초기화 (Kotlin DSL) - build.gradle.kts 생성
+- [x] T002 Spring Boot 3.x, Spring Kafka 의존성 추가 in build.gradle.kts
+- [x] T003 [P] 패키지 구조 생성 - src/main/kotlin/com/example/trade/{domain,usecase,port,adapter,api}
+- [x] T004 [P] application.yml 설정 파일 생성 - src/main/resources/application.yml
+- [x] T005 Spring Boot Application 메인 클래스 생성 - src/main/kotlin/com/example/trade/TradeApplication.kt
 
 ---
 
@@ -37,16 +37,16 @@
 
 **⚠️ CRITICAL**: User Story 작업 전 반드시 완료
 
-- [ ] T006 [P] TradeStatus enum 생성 - src/main/kotlin/com/example/trade/domain/TradeStatus.kt
-- [ ] T007 [P] TradeEventType enum 생성 - src/main/kotlin/com/example/trade/domain/TradeEventType.kt
-- [ ] T008 Trade 도메인 엔티티 생성 (상태 전이 로직 포함) - src/main/kotlin/com/example/trade/domain/Trade.kt
-- [ ] T009 TradeEvent 도메인 클래스 생성 - src/main/kotlin/com/example/trade/domain/TradeEvent.kt
-- [ ] T010 [P] TradeRepository Port 인터페이스 정의 - src/main/kotlin/com/example/trade/port/TradeRepository.kt
-- [ ] T011 [P] TradeEventPublisher Port 인터페이스 정의 - src/main/kotlin/com/example/trade/port/TradeEventPublisher.kt
-- [ ] T012 InMemoryTradeRepository Adapter 구현 - src/main/kotlin/com/example/trade/adapter/InMemoryTradeRepository.kt
-- [ ] T013 KafkaTradeEventPublisher Adapter 스텁 생성 (사용자 구현 대기) - src/main/kotlin/com/example/trade/adapter/KafkaTradeEventPublisher.kt
-- [ ] T014 [P] API DTO 클래스 생성 (CreateTradeRequest, TradeResponse, ErrorResponse) - src/main/kotlin/com/example/trade/api/TradeDto.kt
-- [ ] T015 [P] 커스텀 예외 클래스 생성 (TradeNotFoundException) - src/main/kotlin/com/example/trade/domain/TradeExceptions.kt
+- [x] T006 [P] TradeStatus enum 생성 - src/main/kotlin/com/example/trade/domain/TradeStatus.kt
+- [x] T007 [P] TradeEventType enum 생성 - src/main/kotlin/com/example/trade/domain/TradeEventType.kt
+- [x] T008 Trade 도메인 엔티티 생성 (상태 전이 로직 포함) - src/main/kotlin/com/example/trade/domain/Trade.kt
+- [x] T009 TradeEvent 도메인 클래스 생성 - src/main/kotlin/com/example/trade/domain/TradeEvent.kt
+- [x] T010 [P] TradeRepository Port 인터페이스 정의 - src/main/kotlin/com/example/trade/port/TradeRepository.kt
+- [x] T011 [P] TradeEventPublisher Port 인터페이스 정의 - src/main/kotlin/com/example/trade/port/TradeEventPublisher.kt
+- [x] T012 InMemoryTradeRepository Adapter 구현 - src/main/kotlin/com/example/trade/adapter/InMemoryTradeRepository.kt
+- [x] T013 KafkaTradeEventPublisher Adapter 스텁 생성 (사용자 구현 대기) - src/main/kotlin/com/example/trade/adapter/KafkaTradeEventPublisher.kt
+- [x] T014 [P] API DTO 클래스 생성 (CreateTradeRequest, TradeResponse, ErrorResponse) - src/main/kotlin/com/example/trade/api/TradeDto.kt
+- [x] T015 [P] 커스텀 예외 클래스 생성 (TradeNotFoundException) - src/main/kotlin/com/example/trade/domain/TradeExceptions.kt
 
 **Checkpoint**: Foundation 완료 - User Story 구현 시작 가능
 
@@ -60,10 +60,10 @@
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] CreateTradeUseCase 구현 - src/main/kotlin/com/example/trade/usecase/CreateTradeUseCase.kt
-- [ ] T017 [US1] TradeController에 POST /trades 엔드포인트 추가 - src/main/kotlin/com/example/trade/api/TradeController.kt
-- [ ] T018 [US1] 금액 유효성 검사 로직 추가 (amount > 0) - CreateTradeUseCase.kt 내
-- [ ] T019 [US1] 글로벌 예외 핸들러 추가 (400 Bad Request) - src/main/kotlin/com/example/trade/api/GlobalExceptionHandler.kt
+- [x] T016 [US1] CreateTradeUseCase 구현 - src/main/kotlin/com/example/trade/usecase/CreateTradeUseCase.kt
+- [x] T017 [US1] TradeController에 POST /trades 엔드포인트 추가 - src/main/kotlin/com/example/trade/api/TradeController.kt
+- [x] T018 [US1] 금액 유효성 검사 로직 추가 (amount > 0) - CreateTradeUseCase.kt 내
+- [x] T019 [US1] 글로벌 예외 핸들러 추가 (400 Bad Request) - src/main/kotlin/com/example/trade/api/GlobalExceptionHandler.kt
 
 **Checkpoint**: User Story 1 완료 - 거래 생성 및 이벤트 발행 독립 테스트 가능
 
@@ -77,10 +77,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] CompleteTradeUseCase 구현 - src/main/kotlin/com/example/trade/usecase/CompleteTradeUseCase.kt
-- [ ] T021 [US2] TradeController에 POST /trades/{id}/complete 엔드포인트 추가 - src/main/kotlin/com/example/trade/api/TradeController.kt
-- [ ] T022 [US2] 상태 전이 검증 로직 (PENDING → COMPLETED만 허용) - Trade.kt 내 complete() 메서드
-- [ ] T023 [US2] 예외 핸들러에 404, 409 응답 추가 - GlobalExceptionHandler.kt 내
+- [x] T020 [US2] CompleteTradeUseCase 구현 - src/main/kotlin/com/example/trade/usecase/CompleteTradeUseCase.kt
+- [x] T021 [US2] TradeController에 POST /trades/{id}/complete 엔드포인트 추가 - src/main/kotlin/com/example/trade/api/TradeController.kt
+- [x] T022 [US2] 상태 전이 검증 로직 (PENDING → COMPLETED만 허용) - Trade.kt 내 complete() 메서드
+- [x] T023 [US2] 예외 핸들러에 404, 409 응답 추가 - GlobalExceptionHandler.kt 내
 
 **Checkpoint**: User Story 2 완료 - 거래 완료 및 이벤트 발행 독립 테스트 가능
 
@@ -90,9 +90,9 @@
 
 **Purpose**: 전체 기능 검증 및 마무리
 
-- [ ] T024 [P] Kafka 설정 properties 추가 (topic 이름, serializer 등) - application.yml 내
-- [ ] T025 quickstart.md 시나리오 검증 (curl 명령어 테스트)
-- [ ] T026 로깅 설정 추가 (UseCase 진입/종료 로그) - 각 UseCase 클래스 내
+- [x] T024 [P] Kafka 설정 properties 추가 (topic 이름, serializer 등) - application.yml 내
+- [x] T025 quickstart.md 시나리오 검증 (curl 명령어 테스트)
+- [x] T026 로깅 설정 추가 (UseCase 진입/종료 로그) - 각 UseCase 클래스 내
 
 ---
 
